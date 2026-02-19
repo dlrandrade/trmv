@@ -1,0 +1,18 @@
+{
+  "projeto": "Várzea do Bem-Estar",
+  "agroindustria": "Polpas de Frutas",
+  "localizacao": "Várzea – Recife/PE",
+  "equipe": [
+    "Fernando Ilário",
+    "Verônica Cristine",
+    "Luis Gabriel"
+  ],
+  "contato": {
+    "telefones": [
+      "(81) 98422-8943",
+      "(81) 98830-4440"
+    ],
+    "email": "varzeadobemestar@gmail.com",
+    "instagram": "@varzeadobemestar"
+  }
+}

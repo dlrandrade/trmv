@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRMV · Negócios Sociais</title>
+    <meta name="description" content="Hub de projetos e negócios sociais da Rede Muda Mundo." />
+    <meta name="theme-color" content="#3B2E2A" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --forest: #4F6A5C;
+            --forest-deep: #3B2E2A;
+            --leaf: #6E8F7C;
+            --mango: #A86F45;
+            --accent: #D98F8A;
+            --sand: #F2EFEA;
+            --cream: #F9F6F2;
+            --earth: #111111;
+            --earth-mid: #5D4E47;
+            --bege: #D8C2A8;
+            --white: #ffffff;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Inter', sans-serif;
+            --radius: 24px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--earth);
+            background: var(--sand);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: min(960px, 90vw);
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 6rem 0 4rem;
+        }
+
+        .header__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--mango);
+            margin-bottom: 0.6rem;
+        }
+
+        .header__title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--forest-deep);
+            margin-bottom: 1rem;
+        }
+
+        .header__lead {
+            font-size: 1.05rem;
+            color: var(--earth-mid);
+            max-width: 50ch;
+            margin: 0 auto;
+        }
+
+        /* Projects Grid */
+        .projects {
+            padding: 0 0 6rem;
+        }
+
+        .projects__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--cream);
+            border: 1px solid rgba(59, 46, 42, 0.06);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 4px 24px rgba(59, 46, 42, 0.06);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--leaf), var(--mango));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(59, 46, 42, 0.12);
+        }
+
+        .project-card__logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 14px;
+        }
+
+        .project-card__name {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--forest-deep);
+            line-height: 1.2;
+        }
+
+        .project-card__desc {
+            font-size: 0.92rem;
+            color: var(--earth-mid);
+            line-height: 1.65;
+        }
+
+        .project-card__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--forest);
+            background: rgba(110, 143, 124, 0.1);
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            width: fit-content;
+        }
+
+        .project-card__arrow {
+            margin-top: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--mango);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.2s ease;
+        }
+
+        .project-card:hover .project-card__arrow {
+            gap: 0.8rem;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            background: var(--forest-deep);
+            color: var(--bege);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.82rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 5rem 0 3rem;
+            }
+
+            .projects__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <p class="header__label">TRMV · Negócios Sociais</p>
+            <h1 class="header__title">Projetos que transformam o território.</h1>
+            <p class="header__lead">
+                Conheça as iniciativas comunitárias de impacto social que estão construindo uma nova economia no
+                Nordeste.
+            </p>
+        </div>
+    </header>
+
+    <main class="projects">
+        <div class="container">
+            <div class="projects__grid" id="projects-grid">
+
+                <a href="/varzeadobemestar/" class="project-card">
+                    <img src="/varzeadobemestar/img/logo.png" alt="Várzea do Bem-Estar" class="project-card__logo"
+                        width="72" height="72" />
+                    <span class="project-card__tag">Agroindústria</span>
+                    <h2 class="project-card__name">Várzea do Bem-Estar</h2>
+                    <p class="project-card__desc">Agroecologia, beneficiamento de frutas e fortalecimento comunitário na
+                        Várzea — Recife/PE.</p>
+                    <span class="project-card__arrow">Ver projeto →</span>
+                </a>
+
+                <!-- Futuros projetos serão adicionados aqui -->
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> TRMV · Negócios Sociais</p>
+        </div>
+    </footer>
+
+    <script>
+        const y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
